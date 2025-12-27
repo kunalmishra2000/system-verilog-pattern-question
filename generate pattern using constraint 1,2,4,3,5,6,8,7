@@ -1,0 +1,25 @@
+class packet;
+  
+  rand int a[];
+  constraint xxx{ a.size ==8;}
+  
+  constraint x{ foreach(a[i])
+    if(i%4==3)
+      a[i]==i;
+               else if(i%4==2)
+                 a[i]==i+2;
+               else 
+                 a[i]==i+1;
+              }
+  function void post_randomize();
+    $display("a=%0p", a);
+  endfunction 
+endclass
+
+module tab;
+  packet pac=new();
+  initial begin
+    pac.randomize();
+    
+  end
+endmodule 
